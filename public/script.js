@@ -23,3 +23,22 @@ document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
 function saveProfile() {
   document.getElementById("message").innerText = "Profile updated successfully";
 }
+document.getElementById("profileForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const response = await fetch("/api/profile/update", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + localStorage.getItem("token")
+    },
+    body: JSON.stringify({
+      email: document.getElementById("email").value,
+      phone: document.getElementById("phone").value,
+      dob: document.getElementById("dob").value
+    })
+  });
+
+  const data = await response.json();
+  document.getElementById("message").innerText = data.message;
+});
